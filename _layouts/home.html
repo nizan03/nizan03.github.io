@@ -35,16 +35,24 @@ layout: compress
                 {% include social-links.html %}
                 <hr class="hr-line">
                 <h3 class="title">
-                    <a class="btn zoombtn" href="{{ site.url }}/about">
-                        About
-                    </a>
-                    <a class="btn zoombtn" href="{{ site.url }}/posts">
-                        Posts
-                    </a>
-                    <a class="btn zoombtn" href="{{ site.url }}/projects">
-                        Projects
-                    </a>
-                </h3>
+    {% for link in site.data.home_navigation %}
+
+        {% if link.url contains '://' %}
+            <a class="btn zoombtn"
+               href="{{ link.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                {{ link.title }}
+            </a>
+        {% else %}
+            <a class="btn zoombtn"
+               href="{{ link.url | relative_url }}">
+                {{ link.title }}
+            </a>
+        {% endif %}
+
+    {% endfor %}
+</h3>
             </div>
         </div>
     </header>
