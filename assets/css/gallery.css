@@ -1,0 +1,154 @@
+/* Gallery */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.photo-gallery .gallery-item {
+    display: block;
+    overflow: hidden;
+    border: none;
+    cursor: zoom-in;
+}
+
+.photo-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.photo-gallery img:hover {
+    transform: scale(1.04);
+}
+
+
+/* Lightbox */
+
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    overflow: hidden;
+}
+
+.photo-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-lightbox::backdrop {
+    background: black;
+}
+
+.lightbox-image {
+    max-width: 85vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.photo-lightbox button {
+    position: absolute;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 36px;
+    padding: 12px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.lightbox-close {
+    top: 15px;
+    right: 20px;
+}
+
+.lightbox-prev {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: #ddd;
+}
+
+
+/* Post preview */
+
+.post-preview {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.post-preview-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.post-thumbnail {
+    flex: 0 0 35%;
+    max-width: 220px;
+    display: block;
+}
+
+.post-thumbnail img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.post-thumbnail img:hover {
+    opacity: 0.8;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .photo-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .post-preview {
+        flex-direction: column-reverse;
+    }
+
+    .post-thumbnail {
+        width: 100%;
+        max-width: none;
+        flex: none;
+    }
+
+    .lightbox-image {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+}

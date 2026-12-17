@@ -1,0 +1,89 @@
+---
+layout: compress
+---
+<!DOCTYPE html>
+<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if (IE 7)&!(IEMobile)]><html class="no-js lt-ie9 lt-ie8"><![endif]-->
+<!--[if (IE 8)&!(IEMobile)]><html class="no-js lt-ie9"><![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"><!--<![endif]-->
+<head>
+    {% include head.html %}
+
+    <link rel="stylesheet"
+          href="{{ '/assets/css/gallery.css' | relative_url }}">
+</head>
+<body>
+    {% include nav.html %}
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="wrapper animated fadeIn">
+            <div class="content">
+                <div class="post-title">
+                    <h1>{{ page.title }}</h1>
+                    <a class="btn zoombtn" href="{{site.url}}">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                <div class="post-list">
+
+    {% assign galleries = site.gallery
+        | sort: "date"
+        | reverse %}
+
+    {% for gallery in galleries %}
+
+    <ul>
+        <li class="wow fadeInLeft"
+            data-wow-duration="1.5s">
+
+            <div class="post-preview">
+
+                <div class="post-preview-text">
+
+                    <a class="zoombtn"
+                       href="{{ gallery.url | relative_url }}">
+                        {{ gallery.title }}
+                    </a>
+
+                    <p>
+                        {{ gallery.date | date: "%B %d, %Y" }}
+                    </p>
+
+                    <p>{{ gallery.excerpt }}</p>
+
+                    <a class="btn zoombtn"
+                       href="{{ gallery.url | relative_url }}">
+                        View Gallery
+                    </a>
+
+                </div>
+
+                {% if gallery.thumbnail %}
+
+                <a class="post-thumbnail"
+                   href="{{ gallery.url | relative_url }}">
+
+                    <img src="{{ gallery.thumbnail | relative_url }}"
+                         alt="{{ gallery.title | escape }}"
+                         loading="lazy">
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </li>
+    </ul>
+
+    {% endfor %}
+
+</div>
+            </div>
+        </div>
+    </header>
+    {% include scripts.html %}
+    <script src="{{ site.url }}/assets/js/wow.min.js"></script>
+    <script type="text/javascript">(new WOW).init();</script>
+</body>
+</html>

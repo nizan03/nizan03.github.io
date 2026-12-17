@@ -116,14 +116,32 @@
                 <li><a href="{{ site.url }}/tags/">All Tags</a></li>
             </ul>
         </li>
-        {% for link in site.data.navigation %}
-        {% if link.url contains 'http' %}
-        {% assign domain = '' %}
-        {% else %}
-        {% assign domain = site.url %}
-        {% endif %}
-        <li><a href="{{ domain }}{{ link.url }}" {% if link.url contains 'http' %}target="_blank"
-                rel="noopener noreferrer" {% endif %}>{{ link.title }}</a></li>
-        {% endfor %}
+        {% for link in site.data.home_navigation %}
+
+    {% if link.url == '/about/' or link.url == '/posts/' %}
+        {% continue %}
+    {% endif %}
+
+    {% if link.url contains '://' %}
+
+        <li>
+            <a href="{{ link.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                {{ link.title }}
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            <a href="{{ link.url | relative_url }}">
+                {{ link.title }}
+            </a>
+        </li>
+
+    {% endif %}
+
+{% endfor %}
     </ul><!-- /.dl-menu -->
 </nav><!-- /.dl-menuwrapper -->

@@ -90,3 +90,8 @@ exclude:
     LICENSE,
     Rakefile,
   ]
+
+collections:
+  gallery:
+    output: true
+    permalink: /gallery/:name/

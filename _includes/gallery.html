@@ -1,0 +1,16 @@
+<div class="photo-gallery">
+    {% for photo in include.photos %}
+        {% assign path = include.folder
+            | append: '/'
+            | append: photo %}
+
+        <a href="{{ path | relative_url }}"
+           class="gallery-item">
+
+            <img src="{{ path | relative_url }}"
+                 alt="{{ photo | escape }}"
+                 loading="lazy">
+
+        </a>
+    {% endfor %}
+</div>

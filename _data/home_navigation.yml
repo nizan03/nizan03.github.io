@@ -3,9 +3,13 @@
 
 - title: Posts
   url: /posts/
+  collection: posts
+  default: true
 
 - title: Projects
   url: /projects/
+  project: true
 
-- title: test
-  url: /test/
+- title: gallery
+  url: /gallery/
+  collection: gallery

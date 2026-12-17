@@ -10,7 +10,16 @@ layout: compress
 
 <head>
     {% include head.html %}
+
+    {% if page.photos %}
+    <link rel="stylesheet"
+          href="{{ '/assets/css/gallery.css' | relative_url }}">
+    {% endif %}
 </head>
+
+{% if page.photos %}
+<script src="{{ '/assets/js/gallery.js' | relative_url }}"></script>
+{% endif %}
 
 <body>
     {% include nav.html %}
@@ -27,13 +36,31 @@ layout: compress
                         {% include read-time.html %}
                     </p><!-- /.entry-reading-time -->
                     {% endif %}
-                    {% if page.project %}
-                    <a class="btn zoombtn" href="{{site.url}}/projects/">
-                        {% else %}
-                        <a class="btn zoombtn" href="{{site.url}}/posts/">
-                            {% endif %}
-                            <i class="fa fa-chevron-circle-left" aria-hidden="true"></i>
-                        </a>
+                    {% assign navigation = site.data.home_navigation %}
+
+{% if page.project == true %}
+    {% assign back_link = navigation
+        | where: "project", true
+        | first %}
+{% elsif page.collection %}
+    {% assign back_link = navigation
+        | where: "collection", page.collection
+        | first %}
+{% endif %}
+
+{% unless back_link %}
+    {% assign back_link = navigation
+        | where: "default", true
+        | first %}
+{% endunless %}
+
+{% if back_link %}
+    <a class="btn zoombtn"
+       href="{{ back_link.url | relative_url }}">
+        <i class="fa fa-chevron-circle-left"
+           aria-hidden="true"></i>
+    </a>
+{% endif %}
                 </div>
                 {{ content }}
                 <div class="entry-meta">
